@@ -13,32 +13,38 @@ function calcularSubtotal(itens) {
 }
 
 function contarItens(itens) {
-    // TODO: calcular a quantidade total
-    // de unidades presentes no carrinho.
+    let quantidadeTotal = 0;
 
-    return 0;
+    for (let item of itens) {
+        quantidadeTotal += item.quantidade;
+    }
+
+    return quantidadeTotal;
 }
-
 
 // ========================================
 // SECAO 2 - CUPONS DE DESCONTO
 // ========================================
+
 
 function aplicarCupom(subtotal, codigo) {
     let total = subtotal;
 
     if (codigo === "DESC10") {
         total = subtotal * 0.90;
+    } else if (codigo === "DESC20" && subtotal >= 200) {
+        total = subtotal * 0.80;
+    } else if (codigo === "FRETEGRATIS") {
+        total = subtotal - 15;
     }
 
-    // TODO: implementar o cupom DESC20.
-
-    // TODO: implementar o cupom FRETEGRATIS.
-
-    // TODO: garantir que o valor nao seja negativo.
+    if (total < 0) {
+        total = 0;
+    }
 
     return total;
 }
+
 
 
 // ========================================
@@ -49,7 +55,6 @@ function aplicarCupom(subtotal, codigo) {
 function finalizarCompra(itens, codigoCupom) {
     const subtotal = calcularSubtotal(itens);
     const total = aplicarCupom(subtotal, codigoCupom);
-
     const quantidadeItens = contarItens(itens);
     const desconto = subtotal - total;
 
@@ -93,4 +98,4 @@ const itensBaratos2 = [
 ];
 
 console.log("Teste desconto superior ao subtotal:",
-    finalizarCompra(itensBaratos2, "FRETEGRATIS"));
+finalizarCompra(itensBaratos2, "FRETEGRATIS"));

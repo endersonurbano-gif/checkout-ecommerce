@@ -51,6 +51,7 @@ function aplicarCupom(subtotal, codigo) {
 // SECAO 3 - FINALIZACAO DA COMPRA
 // ========================================
 
+
 function finalizarCompra(itens, codigoCupom) {
     const subtotal = calcularSubtotal(itens);
     const total = aplicarCupom(subtotal, codigoCupom);
@@ -75,6 +76,26 @@ const itens = [
     { nome: "Tenis", preco: 150, quantidade: 1 }
 ];
 
-console.log(finalizarCompra(itens, "DESC10"));
+console.log("Teste DESC10:", finalizarCompra(itens, "DESC10"));
 
-// TODO: adicionar os demais cenarios de teste.
+console.log("Teste DESC20:", finalizarCompra(itens, "DESC20"));
+
+const itensBaratos = [
+    { nome: "Caderno", preco: 50, quantidade: 2 }
+];
+
+console.log("Teste abaixo de R$ 200:",
+    finalizarCompra(itensBaratos, "DESC20"));
+
+console.log("Teste FRETEGRATIS:",
+    finalizarCompra(itens, "FRETEGRATIS"));
+
+console.log("Teste cupom inválido:",
+    finalizarCompra(itens, "INVALIDO"));
+
+const itensBaratos2 = [
+    { nome: "Caneta", preco: 10, quantidade: 1 }
+];
+
+console.log("Teste desconto superior ao subtotal:",
+finalizarCompra(itensBaratos2, "FRETEGRATIS"));
